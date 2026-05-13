@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica Formosão — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --navy: #050C33;
+      --navy-mid: #0d1a5c;
+      --lavender: #A5B4FC;
+      --ice: #DDE2F0;
+      --white: #ffffff;
+      --error: #ef4444;
+    }
+ 
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+ 
+    /* Fundo animado */
+    .bg-shapes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.06;
+      animation: float 8s ease-in-out infinite;
+    }
+    .shape-1 {
+      width: 600px; height: 600px;
+      background: var(--lavender);
+      top: -200px; right: -150px;
+      animation-delay: 0s;
+    }
+    .shape-2 {
+      width: 400px; height: 400px;
+      background: var(--lavender);
+      bottom: -100px; left: -100px;
+      animation-delay: 3s;
+    }
+    .shape-3 {
+      width: 200px; height: 200px;
+      background: white;
+      top: 40%; left: 10%;
+      animation-delay: 1.5s;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+ 
+    /* Grid de pontos */
+    .dot-grid {
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(165,180,252,0.15) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+ 
+    /* Card principal */
+    .login-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      padding: 2rem;
+      animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    /* Logo / cabeçalho */
+    .logo-area {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      animation: slideUp 0.6s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .logo-icon {
+      width: 72px; height: 72px;
+      background: rgba(165,180,252,0.15);
+      border: 1px solid rgba(165,180,252,0.3);
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.25rem;
+      font-size: 32px;
+    }
+    .logo-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .logo-subtitle {
+      font-size: 0.85rem;
+      color: rgba(165,180,252,0.7);
+      margin-top: 0.4rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+ 
+    /* Painel do formulário */
+    .form-panel {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(165,180,252,0.2);
+      border-radius: 24px;
+      padding: 2rem;
+      backdrop-filter: blur(20px);
+      animation: slideUp 0.6s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+ 
+    .field {
+      margin-bottom: 1.25rem;
+    }
+    .field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(165,180,252,0.8);
+      margin-bottom: 0.5rem;
+    }
+    .field input {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(165,180,252,0.2);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .field input::placeholder { color: rgba(255,255,255,0.25); }
+    .field input:focus {
+      border-color: var(--lavender);
+      background: rgba(165,180,252,0.08);
+    }
+    .field input.error { border-color: var(--error); }
+ 
+    /* Mensagem de erro */
+    .error-msg {
+      display: none;
+      background: rgba(239,68,68,0.1);
+      border: 1px solid rgba(239,68,68,0.3);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      color: #fca5a5;
+      margin-bottom: 1.25rem;
+      text-align: center;
+    }
+    .error-msg.show { display: block; }
+ 
+    /* Botão */
+    .btn-login {
+      width: 100%;
+      background: var(--lavender);
+      color: var(--navy);
+      border: none;
+      border-radius: 12px;
+      padding: 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 0.5rem;
+    }
+    .btn-login:hover { background: #818cf8; }
+    .btn-login:active { transform: scale(0.98); }
+    .btn-login:disabled {
+      opacity: 0.6; cursor: not-allowed;
+    }
+ 
+    /* Credenciais de demo */
+    .demo-hint {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: rgba(165,180,252,0.45);
+      border-top: 1px solid rgba(165,180,252,0.1);
+      padding-top: 1.25rem;
+    }
+    .demo-hint strong { color: rgba(165,180,252,0.7); }
+ 
+    /* Loading spinner */
+    .spinner {
+      display: inline-block;
+      width: 16px; height: 16px;
+      border: 2px solid rgba(5,12,51,0.3);
+      border-top-color: var(--navy);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+ 
+  <div class="bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="dot-grid"></div>
+ 
+  <div class="login-card">
+    <div class="logo-area">
+      <div class="logo-icon">🐾</div>
+      <h1 class="logo-title">Clínica Formosão</h1>
+      <p class="logo-subtitle">Sistema de Gestão Veterinária</p>
+    </div>
+ 
+    <div class="form-panel">
+      <div class="error-msg" id="errorMsg">
+        Usuário ou senha incorretos.
+      </div>
+ 
+      <div class="field">
+        <label for="usuario">Usuário</label>
+        <input type="text" id="usuario" placeholder="Digite seu usuário" autocomplete="username">
+      </div>
+ 
+      <div class="field">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" placeholder="Digite sua senha" autocomplete="current-password">
+      </div>
+ 
+      <button class="btn-login" id="btnLogin" onclick="fazerLogin()">
+        Entrar
+      </button>
+ 
+      <div class="demo-hint">
+        Acesso demo: usuário <strong>admin</strong> · senha <strong>1234</strong>
+      </div>
+    </div>
+  </div>
+ 
+  <script>
+    // Permitir login com Enter
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') fazerLogin();
+    });
+ 
+    async function fazerLogin() {
+      const usuario = document.getElementById('usuario').value.trim();
+      const senha   = document.getElementById('senha').value.trim();
+      const btn     = document.getElementById('btnLogin');
+      const erro    = document.getElementById('errorMsg');
+ 
+      // Limpar erros anteriores
+      erro.classList.remove('show');
+      document.getElementById('usuario').classList.remove('error');
+      document.getElementById('senha').classList.remove('error');
+ 
+      if (!usuario || !senha) {
+        document.getElementById('usuario').classList.toggle('error', !usuario);
+        document.getElementById('senha').classList.toggle('error', !senha);
+        return;
+      }
+ 
+      // Loading
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Entrando...';
+ 
+      try {
+        const res = await fetch('/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ usuario, senha })
+        });
+ 
+        if (res.ok) {
+          btn.innerHTML = '✓ Acesso liberado!';
+          setTimeout(() => { window.location.href = '/sistema'; }, 600);
+        } else {
+          throw new Error('Credenciais inválidas');
+        }
+      } catch (e) {
+        erro.classList.add('show');
+        document.getElementById('usuario').classList.add('error');
+        document.getElementById('senha').classList.add('error');
+        btn.disabled = false;
+        btn.innerHTML = 'Entrar';
+      }
+    }
+  </script>
+</body>
+</html>
